@@ -135,6 +135,29 @@ table.t td.avg{font-weight:900;color:var(--teal)}
 .check li{margin:4px 0}
 .done{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#e4f8ec;border:2px solid #9fdcb5;border-radius:16px;padding:12px 16px;margin-top:14px;font-weight:800}
 .svgbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px}
+/* 설명 단계 그림 (ART) */
+.art{background:linear-gradient(180deg,#f2fffa,#e8f7ff);border:2px dashed #9fd9c8;border-radius:18px;padding:14px 10px;margin:6px 0 14px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.arow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%}
+.acard{background:#fff;border-radius:16px;padding:10px 12px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.08);min-width:112px;flex:0 1 auto}
+.acard .e{font-size:40px;line-height:1.15;display:block}
+.acard b{display:block;font-size:15px;margin-top:2px}
+.acard small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.acard.bad{border:2px solid #ffb4a8}.acard.good{border:2px solid #8fd9a8}
+.aar{font-size:24px;font-weight:900;color:#17a98b}
+.achip{background:#fff;border:2px solid var(--c,#17a98b);border-radius:99px;padding:5px 11px;font-weight:800;font-size:14px;white-space:nowrap}
+.acap{font-size:14px;color:var(--muted);text-align:center;margin:0}
+.bob{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.cup{position:relative;width:74px;height:92px;margin:4px auto 2px;border:3px solid #8fb7c9;border-top:none;border-radius:0 0 16px 16px;background:linear-gradient(transparent 22%,var(--dr,#ffd27a) 22%);overflow:hidden}
+.cup i{position:absolute;font-style:normal;font-size:22px}
+.apond{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(100%,380px)}
+.apond .hs{display:flex;justify-content:space-between;width:100%}
+.apond .h{font-size:32px;text-align:center;line-height:1;min-width:92px}
+.apond .h small{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-top:3px}
+.apond .h.greedy small{color:#e0503a}
+.apond .w{position:relative;width:86%;height:86px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#c9eeff,#5fb7e8);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.apond .w span{position:absolute;font-size:22px}
+@media (max-width:600px){.acard{min-width:96px;padding:8px}.acard .e{font-size:34px}.aar{font-size:20px}.achip{font-size:13px;padding:4px 9px}}
 /* 교과서 사진 */
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .ph{margin:0;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
@@ -282,11 +305,11 @@ const $ = id => document.getElementById(id);
    t: read(읽기) · mc(고르기) · tag(알맞은 말 붙이기) · bins(나누기) · order(차례대로 누르기) · cloze(빈칸) · under(밑줄) · write(쓰기) · lab(가상 실험) · pond(연못 게임) */
 const M = [
  { id: 'm1', emo: '🏫', c: '#ff8a3d', t: '탐구 연구소', sec: '1. 과학적 탐구 방법', it: ['🌱', '🌿', '🌳', '🌲'], pg: '교과서 10~17쪽', d: '에이크만의 닭 실험과 음료수 속 얼음 탐구를 따라가며 문제 인식부터 결론 도출까지 직접 해 봐요. 가상 실험실에서 얼음이 녹는 시간도 재요.', steps: [
-  { t: 'read', h: '과학자들은 문제를 어떻게 해결할까?', body: '에이크만은 각기병에 걸린 닭에게 모이로 <b>현미</b>를 주자 병이 낫는 것을 보고 궁금증이 생겼어요. 그는 <b>과학적 탐구 방법</b>으로 현미에 각기병을 치료하는 물질이 있다는 것을 알아냈어요.<br>과학적 탐구 방법에는 <b>문제 인식 → 가설 설정 → 탐구 설계 및 수행 → 결과 해석 → 결론 도출</b>의 과정이 있어요.', note: '각기병: 비타민 B₁이 부족해서 생기는 질병 · 백미: 벼의 모든 껍질을 벗겨 낸 쌀 · 현미: 벼의 겉껍질만 벗겨 낸 쌀' },
+  { t: 'read', art: 'eijkman', h: '과학자들은 문제를 어떻게 해결할까?', body: '에이크만은 각기병에 걸린 닭에게 모이로 <b>현미</b>를 주자 병이 낫는 것을 보고 궁금증이 생겼어요. 그는 <b>과학적 탐구 방법</b>으로 현미에 각기병을 치료하는 물질이 있다는 것을 알아냈어요.<br>과학적 탐구 방법에는 <b>문제 인식 → 가설 설정 → 탐구 설계 및 수행 → 결과 해석 → 결론 도출</b>의 과정이 있어요.', note: '각기병: 비타민 B₁이 부족해서 생기는 질병 · 백미: 벼의 모든 껍질을 벗겨 낸 쌀 · 현미: 벼의 겉껍질만 벗겨 낸 쌀' },
   { opt: 1, t: 'order', h: '과학적 탐구 과정의 순서', q: '과학적 탐구 과정을 차례대로 눌러 보세요.', items: ['문제 인식', '가설 설정', '탐구 설계 및 수행', '결과 해석', '결론 도출'], ex: '문제 인식 → 가설 설정 → 탐구 설계 및 수행 → 결과 해석 → 결론 도출' },
   { t: 'tag', h: '에이크만의 탐구 따라가기', q: '에이크만의 이야기 장면마다 어느 과정인지 골라 붙여 보세요.', labels: ['문제 인식', '가설 설정', '탐구 설계 및 수행', '결과 해석', '결론 도출'],
     items: [['🐔❓', '"닭이 건강해졌네. 어떻게 각기병이 나았을까?"', 0], ['🍚💭', '"모이가 백미에서 현미로 바뀐 것뿐인데…. 현미에 각기병 치료 물질이 들어 있을 거야."', 1], ['🐔🐔', '각기병에 걸린 닭을 두 집단으로 나누어 한 집단에는 현미만, 다른 집단에는 백미만 먹였다.', 2], ['💪🐔', '"역시 현미를 먹은 닭은 각기병 증상이 없어지고 건강해졌군."', 3], ['📝', '실험 결과를 분석하여 "현미에는 각기병을 낫게 하는 물질이 들어 있다."라고 결론을 내렸다.', 4]] },
-  { t: 'read', h: '문제 인식', body: '무더운 날, 두 친구가 음료수에 얼음을 넣어 마셨어요. 그런데 한 친구 컵의 얼음은 다 녹았고, 다른 친구 컵의 얼음은 아직 남아 있었어요.<br>과학적 탐구는 이렇게 <b>일상생활 속에서 문제를 발견하는 것</b>으로부터 시작할 수 있어요. 문제를 발견한 후 문제에 대한 질문을 분명히 나타내는 것을 <b>문제 인식</b>이라고 해요.' },
+  { t: 'read', art: 'ice', h: '문제 인식', body: '무더운 날, 두 친구가 음료수에 얼음을 넣어 마셨어요. 그런데 한 친구 컵의 얼음은 다 녹았고, 다른 친구 컵의 얼음은 아직 남아 있었어요.<br>과학적 탐구는 이렇게 <b>일상생활 속에서 문제를 발견하는 것</b>으로부터 시작할 수 있어요. 문제를 발견한 후 문제에 대한 질문을 분명히 나타내는 것을 <b>문제 인식</b>이라고 해요.' },
   { t: 'mc', h: '문제 인식', q: '위 상황에서 문제를 가장 분명하게 나타낸 질문은?', o: ['음료수에 넣은 얼음이 녹는 데 걸린 시간이 왜 다를까?', '오늘은 왜 이렇게 더울까?', '어떤 음료수가 더 맛있을까?'], a: 0, h: '궁금했던 대상(얼음이 녹는 데 걸린 시간)을 직접 관찰하여 알아볼 수 있는 질문을 찾아요.', ex: '일상생활에서 궁금했던 점을 직접 관찰하여 알아보고 싶은 사실로, 분명한 질문으로 나타냈어요.' },
   { opt: 1, t: 'cloze', h: '가설 설정', q: '교과서 내용을 읽고 빈칸에 알맞은 말을 골라 보세요.', parts: ['발견한 문제를 해결하기 위해 내리는 잠정적인 결론을 ', ['가설', '결론', '변인'], '이라 하고, 가설을 세우는 과정을 가설 설정이라고 한다. 가설은 ', ['이해하기 쉽고 간결하게', '길고 자세하게'], ' 표현해야 하며, 탐구 과정으로 ', ['옳은지 옳지 않은지 확인할 수 있어야', '누구나 좋아할 수 있어야'], ' 한다.'] },
   { t: 'tag', h: '가설 평가하기', q: '세 모둠이 세운 가설이에요. 적합한 가설인지 평가해 보세요.', labels: ['✅ 적합한 가설', '❌ 주관적이라 검증할 수 없음', '❌ 객관적으로 측정하기 어려움'],
@@ -302,7 +325,7 @@ const M = [
   { opt: 1, t: 'cloze', h: '탐구 과정 코딩 블록', q: '과학적 탐구 방법을 코딩 블록으로 나타냈어요. A~D에 알맞은 말을 골라 보세요.', parts: ['만일 잠정적인 결론인 ( A: ', ['가설', '결론', '보고서'], ' )을 적합하게 설정했다면 → 만일 탐구를 ( B: ', ['설계', '발표', '수정'], ' )하고 수행했다면 → 만일 결과를 해석하여 ( C: ', ['결론', '가설', '문제'], ' )을 도출했다면 → 만일 결론으로 가설이 맞는지 확인했다면 → 보고서를 작성하여 ( D: ', ['발표', '수정', '설정'], ' )한다. 아니면 가설을 다시 설정한다.'] }
  ] },
  { id: 'm2', emo: '🏛', c: '#3d7bfd', t: '과학 박물관', sec: '2. 과학의 발전과 인류 문명', it: ['🏠', '🏡', '🚲', '🚌'], pg: '교과서 18~23쪽', d: '불의 사용부터 인공지능까지 과학의 발전 순서를 맞히고, 첨단 과학기술이 바꿀 20년 뒤 나의 하루를 상상해 써요.', steps: [
-  { t: 'read', h: '과학의 발전이 인류 문명에 어떤 영향을 미쳤을까?', body: '인류는 자연 현상을 관찰하고 그 원리를 이해하기 위해 끊임없이 노력했어요. 인류는 <b>과학적 원리를 발견</b>하고 <b>새로운 기술과 도구를 발명</b>하면서 많은 문제를 해결했어요.', note: '스마트폰이 없다면 우리 생활에 어떤 변화가 생길지 생각해 보고 시작해요.' },
+  { t: 'read', art: 'progress', h: '과학의 발전이 인류 문명에 어떤 영향을 미쳤을까?', body: '인류는 자연 현상을 관찰하고 그 원리를 이해하기 위해 끊임없이 노력했어요. 인류는 <b>과학적 원리를 발견</b>하고 <b>새로운 기술과 도구를 발명</b>하면서 많은 문제를 해결했어요.', note: '스마트폰이 없다면 우리 생활에 어떤 변화가 생길지 생각해 보고 시작해요.' },
   { t: 'order', h: '과학의 발전 연표', q: '오래된 것부터 차례대로 눌러 보세요.', items: [['🔥', '불의 사용', '약 170만 년 전'], ['⚒', '철기 사용', 'B.C. 12세기'], ['💥', '화약 발명', '9세기'], ['🔠', '금속 활자 발명', '13세기'], ['🍎', '뉴턴: 만유인력 법칙 발견', '17세기'], ['🚂', '증기 기관 발명', '18세기'], ['🐢', '다윈: 진화론 발표', '19세기'], ['🤖', '인공지능, 빅 데이터 시대', '현재']], hideSub: true, hint: '카드에 언제 일어난 일인지 나타났어요. B.C.는 기원전(아주 먼 옛날)이라는 뜻이라서 B.C. 12세기는 9세기보다 훨씬 오래전이에요. 그다음부터는 세기 앞의 숫자가 작을수록 더 오래전이에요.', ex: '불의 사용(약 170만 년 전) → 철기 사용(B.C. 12세기) → 화약 발명(9세기) → 금속 활자 발명(13세기) → 만유인력 법칙 발견(17세기) → 증기 기관 발명(18세기) → 진화론 발표(19세기) → 인공지능, 빅 데이터 시대(현재)' },
   { opt: 1, t: 'bins', h: '원리 발견일까, 기술·기기일까?', q: '연표의 사건을 나누어 보세요.', bins: ['🧠 과학적 원리 발견', '🛠 기술 발달·기기 발명'], cards: [['뉴턴의 만유인력 법칙 발견', 0], ['다윈의 진화론 발표', 0], ['증기 기관 발명', 1], ['금속 활자 발명', 1], ['화약 발명', 1], ['철기 사용', 1]] },
   { t: 'tag', h: '과학기술이 바꾼 우리 생활', q: '과학기술의 발전이 인류 문명에 미친 영향을 골라 붙여 보세요.', labels: ['식량 생산량이 증가했다', '먼 거리를 빠르게 다녀 생활 영역이 넓어졌다', '질병을 물리치고 수명이 늘어났다', '과학과 예술이 융합한 새로운 예술이 나타났다'],
@@ -317,7 +340,7 @@ const M = [
   { t: 'write', h: '20년 후 나의 일과 (일기)', key: 'diary', q: '인공지능, 로봇, 사물 인터넷 같은 첨단 과학기술을 바탕으로 20년 후 나의 하루를 일기로 써 보세요. 미래 사회에서 나는 무슨 일을 하고 있는지, 과학기술이 내 진로에 어떤 도움을 주는지 꼭 넣어요.', min: 40, ph: '20XX년 X월 X일 (날씨: )\n아침에 일어나니 …' }
  ] },
  { id: 'm3', emo: '⛲', c: '#17a98b', t: '초록 공원', sec: '3. 인류의 지속가능한 삶을 위한 노력', it: ['🌷', '🌻', '🦋', '🐦', '🌳'], pg: '교과서 24~27쪽', d: '마을 연못 게임으로 한정된 자원의 의미를 느끼고, 지구 구조대 게임으로 에너지·환경 문제를 해결하는 과학기술과 실천을 익힌 뒤 나만의 실천 계획을 세워요.', steps: [
-  { t: 'read', h: '마을 연못 이야기', body: '어느 작은 마을 사람들은 오랫동안 마을 연못에서 <b>하루에 정해진 수만큼</b>의 물고기를 잡았어요. 어느 날 한 가구에서 하루에 더 많은 물고기를 잡아 가기 시작했어요. "내가 조금 더 잡는다고 무슨 일이 일어나지는 않겠지." 그러자 이웃집에서도 더 많은 물고기를 잡기 시작했어요….<br>이제 여러분이 이 마을의 한 가구가 되어 물고기를 잡아 봐요!', note: '다음 단계에서 게임 방법을 하나씩 알려 줘요. 천천히 읽고 시작해요.' },
+  { t: 'read', art: 'pond', h: '마을 연못 이야기', body: '어느 작은 마을 사람들은 오랫동안 마을 연못에서 <b>하루에 정해진 수만큼</b>의 물고기를 잡았어요. 어느 날 한 가구에서 하루에 더 많은 물고기를 잡아 가기 시작했어요. "내가 조금 더 잡는다고 무슨 일이 일어나지는 않겠지." 그러자 이웃집에서도 더 많은 물고기를 잡기 시작했어요….<br>이제 여러분이 이 마을의 한 가구가 되어 물고기를 잡아 봐요!', note: '다음 단계에서 게임 방법을 하나씩 알려 줘요. 천천히 읽고 시작해요.' },
   { t: 'pond', h: '마을 연못 게임', q: '우리 집은 오늘 물고기를 몇 마리 잡을까요?' },
   { t: 'mc', h: '물고기가 사라진 까닭', q: '정해진 수보다 더 많은 물고기를 잡았더니 연못의 물고기가 사라진 까닭은?', o: ['연못의 물고기는 한정된 자원인데, 욕심을 부려 현재의 이익을 위해 낭비했기 때문이다.', '물고기가 스스로 다른 연못으로 이사했기 때문이다.', '물고기를 너무 적게 잡았기 때문이다.'], a: 0, ex: '마을 공동 연못의 물고기는 한정된 자원이므로 욕심을 부리지 않으면 지속해서 사용할 수 있었어요. 현재의 이익을 위해 자원을 낭비하면 미래의 인류는 자원 부족으로 고통받을 수 있어요.' },
   { t: 'cloze', h: '지속가능한 삶', q: '빈칸에 알맞은 말을 골라 보세요.', parts: ['현재의 인류가 더 나은 환경을 유지하며 풍요로운 사회를 이루고, ', ['다음 세대', '지금 세대'], '까지 지속되도록 고민하고 실천하는 삶을 ', ['지속가능한 삶', '편리한 삶'], '이라고 한다. 즉, 인류가 현재의 필요를 충족하면서도 ', ['미래와 균형을 이루는', '현재만 생각하는'], ' 삶이다.'] },
@@ -421,10 +444,19 @@ ${ok ? `<div class="row" style="margin-top:16px;justify-content:flex-end">${next
 }
 const vNew = id => { const p = id.split('-'), k = M.findIndex(m => m.id === p[0]); return k < 0 ? '' : ` · 마을에 ${itemOf(k, +p[1])}이(가) 생겼어요!`; };
 const fbHTML = (id, ok, s) => { const f = ui.fb[id]; return (f && !ok ? `<div class="fb bad">${f}</div>` : '') + (ok && s.t !== 'read' && s.t !== 'write' ? `<div class="fb ok">${state.rec[id].tries ? '✔ 맞았어요!' : '🎯 한 번에 정답!'}${vNew(id)}</div>` : '') + (ok && s.ex ? `<div class="fb ex">💡 ${esc(s.ex)}</div>` : ''); };
+/* ── 설명 단계 그림: 글만 있으면 심심해서, 내용을 이모지 카드 그림으로 보여 줘요 (다음 단계 문제의 답은 그리지 않아요) ── */
+const aFlow = list => `<div class="arow">${list.map((x, k) => `${k ? '<span class="aar">→</span>' : ''}<span class="achip">${x}</span>`).join('')}</div>`;
+const ART = {
+  eijkman: `<div class="art"><div class="arow"><div class="acard bad"><span class="e">🍚 <span class="aar">→</span> 🐔</span><b>백미를 먹은 닭</b><small>각기병 😵</small></div><span class="aar">VS</span><div class="acard good"><span class="e">🌾 <span class="aar">→</span> <span class="bob">🐔</span></span><b>현미를 먹은 닭</b><small>병이 나았어요 💪</small></div></div>
+${aFlow(['🔍 문제 인식', '💡 가설 설정', '🧪 탐구 설계 및 수행', '📊 결과 해석', '✅ 결론 도출'])}<p class="acap">에이크만은 이 과정을 따라 현미 속 물질의 비밀을 알아냈어요</p></div>`,
+  ice: `<div class="art"><div class="arow"><span class="bob" style="font-size:42px">☀️</span><b style="font-size:17px">무더운 날, 음료수에 얼음을 넣어 마셨어요</b></div><div class="arow"><div class="acard"><div class="cup"></div><b>친구 1의 컵</b><small>얼음이 다 녹았어요 💧</small></div><span class="aar" style="font-size:34px">🤔</span><div class="acard"><div class="cup"><i style="left:8px;top:18px">🧊</i><i style="left:38px;top:26px">🧊</i><i style="left:20px;top:46px">🧊</i></div><b>친구 2의 컵</b><small>얼음이 아직 남아 있어요</small></div></div><p class="acap">🔍 일상생활 속에서 궁금한 점을 발견했어요!</p></div>`,
+  progress: `<div class="art"><div class="arow"><div class="acard"><span class="e">👀</span><b>자연 현상 관찰</b></div><span class="aar">→</span><div class="acard"><span class="e">💡</span><b>과학적 원리 발견</b></div><span class="aar">→</span><div class="acard"><span class="e">🛠</span><b>새로운 기술과<br>도구 발명</b></div><span class="aar">→</span><div class="acard good"><span class="e bob">🙌</span><b>많은 문제 해결</b></div></div><p class="acap">📱 지금 쓰는 스마트폰도 이렇게 쌓인 과학의 결과예요</p></div>`,
+  pond: `<div class="art"><div class="apond"><div class="hs"><span class="h">🏠<small>정해진 만큼 🐟</small></span><span class="h">🏠<small>정해진 만큼 🐟</small></span></div><div class="w"><span class="bob" style="left:22%;top:30%">🐟</span><span style="left:42%;top:18%">🐟</span><span class="bob" style="left:62%;top:44%">🐠</span><span style="left:34%;top:52%">🐟</span><span class="bob" style="left:52%;top:32%">🐟</span></div><div class="hs"><span class="h">🏠<small>정해진 만큼 🐟</small></span><span class="h greedy">🏠🧺<small>🐟🐟🐟 더 많이!</small></span></div></div><p class="acap">마을 연못을 함께 쓰는 네 가구 · 한 가구가 더 많이 잡기 시작하면 어떻게 될까?</p></div>`
+};
 function stepHTML(m, i, s, id, ok) {
   const r = R(id), sel = ui.sel[id] || (ui.sel[id] = {});
   const order = list => ui.ord[id] || (ui.ord[id] = shuf(list.map((x, j) => j)));
-  if (s.t === 'read') return `<div class="read">${s.body}</div>${s.pics ? pics(s.pics) : ''}${s.note ? `<p class="note">📌 ${esc(s.note)}</p>` : ''}${ok ? '' : `<div class="row" style="justify-content:flex-end"><button class="btn" data-act="readok">읽었어요 ✔</button></div>`}`;
+  if (s.t === 'read') return `${s.art && ART[s.art] ? ART[s.art] : ''}<div class="read">${s.body}</div>${s.pics ? pics(s.pics) : ''}${s.note ? `<p class="note">📌 ${esc(s.note)}</p>` : ''}${ok ? '' : `<div class="row" style="justify-content:flex-end"><button class="btn" data-act="readok">읽었어요 ✔</button></div>`}`;
   return (s.pre ? `<div class="read">${s.pre}</div>` : '') + (s.pics ? pics(s.pics) : '') + stepBody(m, i, s, id, ok, r, sel, order) + (s.note && s.t !== 'cloze' ? `<p class="note">📌 ${esc(s.note)}</p>` : '');
 }
 const pic = (k, cap, tall) => IMG[k] ? `<figure class="ph${tall ? ' tall' : ''}"><img src="${IMG[k]}" alt="${esc(cap)}" loading="lazy">${cap ? `<figcaption>▲ ${esc(cap)}</figcaption>` : ''}</figure>` : '';
