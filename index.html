@@ -224,6 +224,18 @@ table.t td.avg{font-weight:900;color:var(--teal)}
 .bcard{background:#fff;border:3px solid var(--c);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--c)}
 .bcard .who{font-family:'Jua';font-size:22px;color:var(--c)}
 .bcard .txt{font-size:21px;line-height:1.55;white-space:pre-wrap;margin-top:4px}
+.pgsums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.pgsum{background:#fff;border:3px solid #9fe3c8;border-radius:16px;padding:8px 12px;display:flex;flex-direction:column}
+.pgsum b{font-family:'Jua';font-size:19px;color:#0f7a5c}.pgsum span{font-family:'Jua';font-size:30px;color:#14a37a}.pgsum small{font-size:16px;color:#6b8a80}
+.pgwrap{overflow-x:auto;background:#fff;border:3px solid #9fe3c8;border-radius:18px}
+.pgt{border-collapse:collapse;width:100%;font-size:19px;min-width:900px}
+.pgt th{background:#e6faf2;font-family:'Jua';font-weight:400;font-size:18px;color:#0f7a5c;padding:8px 6px;position:sticky;top:0;white-space:nowrap}
+.pgt td{border-top:1px solid #e3f2ec;padding:6px;text-align:center;white-space:nowrap}
+.pgt td.nm{text-align:left;font-family:'Jua';font-size:20px;padding-left:12px}
+.pgt td.pgy{color:#0f9a6c;font-weight:700}.pgt td.pgn{color:#b8c9c2}.pgt td.sm{font-size:16px;color:#4b6b60}
+.pgt td small{font-size:14px;color:#6b8a80}
+@media (max-width:600px){.pgsums{grid-template-columns:repeat(2,1fr)}.pgsum span{font-size:24px}}
+.pgbar{display:inline-block;width:70px;height:12px;background:#e3f2ec;border-radius:8px;overflow:hidden;vertical-align:middle;margin-right:4px}.pgbar i{display:block;height:100%;background:#ffb02e}
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .gcard{background:#fff;border:3px solid var(--c);border-radius:22px;padding:14px;box-shadow:0 6px 0 var(--c)}
 .gcard h3{margin:0 0 6px;font-size:28px;color:var(--c)}
@@ -722,7 +734,34 @@ ${my != null ? `<div class="fb ${my === 0 ? 'ok' : 'bad'}">${my === 0 ? `⭕ 정
 }
 
 /* ───────── 선생님 화면: 반별 글 모아 보기 · 모둠 대항전 (교사 코드로 시트에서 불러와요) ───────── */
-const BTABS = [['plan', '🌱 나만의 실천 계획', '나만의 실천 계획'], ['diary', '📔 20년 후 나의 일과', '20년 후 나의 일과'], ['car', '🚗 자율 주행 자동차 제안', '자율 주행 자동차 문제 제안'], ['battle', '🏆 모둠 대항전', '']];
+// 자율 주행 자동차 제안은 ⭐ 선택 단계가 되어 탭에서 뺐어요 (학생이 쓰면 시트 칸에는 그대로 남아요)
+const BTABS = [['prog', '📊 진행 상황', ''], ['plan', '🌱 나만의 실천 계획', '나만의 실천 계획'], ['diary', '📔 20년 후 나의 일과', '20년 후 나의 일과'], ['battle', '🏆 모둠 대항전', '']];
+// 진행 상황 표: 구역 4곳(완료 / 진행 n/m / -) + 대항 퀴즈 + 글 2개 + 게임 + 마지막 활동 시각
+function progCell(v) {
+  const s = String(v == null ? '' : v).trim(), p = s.match(/진행\s*(\d+)\s*\/\s*(\d+)/);
+  if (s === '완료') return `<td class="pg pgy">✅ 완료</td>`;
+  if (p) return `<td class="pg"><div class="pgbar"><i style="width:${Math.round(p[1] / p[2] * 100)}%"></i></div><small>${p[1]}/${p[2]}</small></td>`;
+  return `<td class="pg pgn">–</td>`;
+}
+const hhmm = v => { const d = new Date(v); return isNaN(d) ? '' : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function progBody(B, who) {
+  const H = B.data.headers, ix = n => H.indexOf(n), zc = COLS.slice(0, 4).map(ix), zn = ['🔬 탐구 연구소', '🏛 과학 박물관', '🌳 초록 공원', '🏆 마을 회관'];
+  const rows = B.data.rows.filter(r => clsOf(r[1]) === B.cls).slice().sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+  const tq = ix('대항전 푼 문제'), ts = ix('대항전 점수'), wd = ix('20년 후 나의 일과'), wp = ix('나만의 실천 계획'), pd = ix('연못 게임'), rs = ix('지구 구조대 게임'), fo = ix('한 번에 맞힌 문제');
+  const has = (r, c) => c >= 0 && String(r[c] == null ? '' : r[c]).trim() !== '';
+  const doneN = c => rows.filter(r => c >= 0 && String(r[c]).trim() === '완료').length;
+  const sum = zn.map((n, k) => `<div class="pgsum"><b>${n}</b><span>${doneN(zc[k])}<small>/${rows.length}명 완료</small></span></div>`).join('');
+  const body = rows.map(r => {
+    const n = has(r, tq) ? +r[tq] : 0;
+    return `<tr><td class="nm">${B.hide ? who({ num: String(r[1]), name: '' }) : esc(String(r[1]).slice(-2) + '번 ' + r[2])}</td>${zc.map(c => progCell(c >= 0 ? r[c] : '')).join('')}
+<td class="pg${n >= TQ.length ? ' pgy' : n ? '' : ' pgn'}">${n ? `${n}/${TQ.length}<small> · ${has(r, ts) ? r[ts] : 0}점</small>` : '–'}</td>
+<td class="pg${has(r, wd) ? ' pgy' : ' pgn'}">${has(r, wd) ? '✔' : '–'}</td><td class="pg${has(r, wp) ? ' pgy' : ' pgn'}">${has(r, wp) ? '✔' : '–'}</td>
+<td class="pg sm">${[has(r, pd) && String(r[pd]).trim() !== '-' ? '🐟' : '', has(r, rs) && String(r[rs]).trim() !== '-' ? '🚑' : ''].filter(Boolean).join(' ') || '–'}</td>
+<td class="pg sm">${has(r, fo) ? esc(String(r[fo])) : ''}</td><td class="pg sm">${hhmm(r[0])}</td></tr>`;
+  }).join('');
+  return `<p class="note" style="font-size:18px">${clsName(B.cls)} · 활동한 학생 <b>${rows.length}명</b> · 10초마다 자동 새로고침을 켜 두면 실시간으로 바뀌어요.</p><div class="pgsums">${sum}</div>
+${rows.length ? `<div class="pgwrap"><table class="pgt"><thead><tr><th>학생</th>${zn.map(n => `<th>${n}</th>`).join('')}<th>대항 퀴즈</th><th>📔 일기</th><th>🌱 계획</th><th>게임</th><th>한 번에 맞힘</th><th>마지막 활동</th></tr></thead><tbody>${body}</tbody></table></div>` : '<p class="muted" style="font-size:20px">아직 활동한 학생이 없어요.</p>'}`;
+}
 const bKey = c => 'sl-battle-' + TODAY + '-' + c;
 function battlePlayers(B) {
   const H = B.data.headers, si = H.indexOf('대항전 점수'), ni = H.indexOf('대항전 푼 문제');
@@ -743,12 +782,14 @@ function battleMake(B) {
   B.spin = 10; const iv = setInterval(() => { B.spin--; if (B.spin <= 0) { clearInterval(iv); B.spin = 0; beep('fever'); } render(); }, 110);
 }
 function viewBoard() {
-  const B = ui.bd || (ui.bd = { code: localStorage.getItem('sl-tcode') || '', tab: 'plan', hide: false });
+  const B = ui.bd || (ui.bd = { code: localStorage.getItem('sl-tcode') || '', tab: 'prog', hide: false });
+  if (!BTABS.some(x => x[0] === B.tab)) B.tab = 'prog';
   const D = B.data, classes = D ? [...new Set(D.rows.map(r => clsOf(r[1])))].filter(Boolean).sort() : [];
   if (D && !classes.includes(B.cls)) B.cls = classes[0];
   const who = p => esc(B.hide ? p.num.slice(-2) + '번' : p.name);
   let body = '';
   if (!D) body = `<section class="panel" style="max-width:520px"><label for="bcode">교사 코드</label><input id="bcode" type="password" value="${esc(B.code)}" placeholder="Apps Script의 교사 코드"><div class="row" style="margin-top:12px"><button class="btn" data-act="bload">📥 불러오기</button></div>${B.msg ? `<p class="fb bad">${esc(B.msg)}</p>` : ''}<p class="note">학생들이 보낸 결과를 시트에서 불러와 반별로 보여 줘요. TV에 띄워 함께 봐요.</p></section>`;
+  else if (B.tab === 'prog') body = progBody(B, who);
   else if (B.tab === 'battle') {
     const P = battlePlayers(B), medal = ['🥇', '🥈', '🥉'];
     if (B.spin) { const fake = shuf(P), G = Math.max(1, Math.round(P.length / 4)); body = `<div class="groups shuffling">${Array.from({ length: G }, (x, k) => `<div class="gcard" style="--c:${GCOL[k % GCOL.length]}"><h3>${k + 1}모둠</h3>${fake.filter((p, i) => i % G === k).map(p => `<div class="mem"><span>${who(p)}</span><small>?</small></div>`).join('')}</div>`).join('')}</div>`; }
